@@ -59,13 +59,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     map = L.map('map', { maxBounds: [[5, 67], [38, 98]], maxBoundsViscosity: 1, minZoom: 4 }).setView([22, 79], 5);
     map.on('moveend', onMapMove);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
+
+    // CARTO watermarks tiles without a key. Keys are public by design: the browser sends them.
+    const cartoKey = 'cb1_3pgf_1_8c08d39d3a561cacb5b13911';
+    L.tileLayer(`https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png?key=${cartoKey}`, {
       attribution: '&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>, &copy; <a href="https://carto.com/">CARTO</a>',
       subdomains: 'abcd'
     }).addTo(map);
 
     const addLabels = () => L.tileLayer(
-      'https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',
+      `https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png?key=${cartoKey}`,
       { subdomains: 'abcd', pane: 'shadowPane' }
     ).addTo(map);
 
